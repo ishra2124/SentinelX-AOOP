@@ -25,27 +25,27 @@ The application combines public-safety reporting, consumer grievance handling, S
 | Database | PostgreSQL for deployment; embedded H2 for local development |
 | Authentication | JWT and bcrypt |
 | Maps and charts | Leaflet and Recharts |
-| UI testing | Selenium notebooks in `selenium_tests/` |
+| UI testing | Optional Selenium notebooks in `Testing/test _ scripts/` |
 
 ## Prerequisites
 
 Install the following before running the project:
 
-- Node.js 20 or later (or Bun)
+- Node.js 20 or later
 - Java 25 or later
 - Apache Maven 3.9 or later
-- Google Chrome for Selenium testing
-- Python 3.10 or later for Selenium notebooks
 - PostgreSQL only when using the PostgreSQL profile; local development uses H2
+
+Python 3.10 or later, Google Chrome, and the Selenium packages are only needed to run the optional Selenium notebooks. They are not required to run the application.
 
 ## Local Setup
 
-Open a terminal in the project root.
+Open a PowerShell terminal in the project root (`E:\sentinelX\SentinelX`). In PowerShell, use `npm.cmd` to avoid script execution-policy errors with `npm.ps1`.
 
 ### 1. Install frontend dependencies
 
-```bash
-npm install
+```powershell
+npm.cmd install
 ```
 
 ### 2. Create local environment settings (optional)
@@ -74,12 +74,12 @@ DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/sentinelx_db
 
 ## Run the Application
 
-Start the backend and frontend in two separate terminals.
+Open two PowerShell terminals in the project root, then start the backend and frontend separately.
 
 ### Terminal 1: Spring Boot API
 
-```bash
-npm run server
+```powershell
+npm.cmd run server
 ```
 
 The API starts at `http://127.0.0.1:5000`.
@@ -92,8 +92,8 @@ http://127.0.0.1:5000/api/health
 
 ### Terminal 2: React frontend
 
-```bash
-npm run dev
+```powershell
+npm.cmd run dev
 ```
 
 Open the app at:
@@ -103,6 +103,7 @@ http://localhost:3000
 ```
 
 Vite proxies `/api` requests to the Spring Boot server on port `5000`.
+Stop either server with `Ctrl+C` in its terminal.
 
 ## Demo Accounts
 
@@ -151,27 +152,27 @@ Do not commit a real `.env` file containing production credentials.
 
 ## Useful Commands
 
-```bash
+```powershell
 # Start frontend development server
-npm run dev
+npm.cmd run dev
 
 # Start Spring Boot backend
-npm run server
+npm.cmd run server
 
 # Type-check the frontend
-npm run lint
+npm.cmd run lint
 
 # Build the production frontend into dist/
-npm run build
+npm.cmd run build
 ```
 
 ## Production-Style Local Run
 
 Build the frontend first:
 
-```bash
-npm run build
-npm run server
+```powershell
+npm.cmd run build
+npm.cmd run server
 ```
 
 Spring Boot serves the API. Deploy the generated `dist/` frontend separately with a static web server.
