@@ -1,0 +1,16 @@
+{
+  "status": "OK",
+  "platform": "SentinelX - AI-Assisted Public Safety & Consumer Protection Platform",
+  "jurisdiction": "People's Republic of Bangladesh",
+  "databaseEngine": {
+    "oneOf": [
+      "PostgreSQL",
+      "SQLite (sentinelx.db)"
+    ]
+  },
+  "databaseConnected": true,
+  "timestamp": {
+    "format": "ISO-8601 date-time",
+    "timezone": "UTC"
+  }
+}

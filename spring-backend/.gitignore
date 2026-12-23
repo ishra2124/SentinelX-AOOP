@@ -1,0 +1,4 @@
+/target/
+/sentinelx.mv.db
+/sentinelx.trace.db
+/sentinelx.lock.db

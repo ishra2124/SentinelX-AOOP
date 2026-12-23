@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "SentinelX Backend (Spring Boot)",
+      "request": "launch",
+      "mainClass": "bd.sentinelx.SentinelxApplication",
+      "projectName": "sentinelx-backend",
+      "cwd": "${workspaceFolder}/spring-backend",
+      "env": {
+        "JAVA_HOME": "C:\\Users\\Public\\jdk\\25\\jdk-25.0.2",
+        "SPRING_PROFILES_ACTIVE": "local"
+      },
+      "vmArgs": "-Dspring.profiles.active=local"
+    }
+  ]
+}

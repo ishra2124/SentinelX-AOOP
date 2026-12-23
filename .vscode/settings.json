@@ -1,0 +1,17 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "java.jdt.ls.java.home": "C:\\Users\\Public\\jdk\\25\\jdk-25.0.2",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-25",
+      "path": "C:\\Users\\Public\\jdk\\25\\jdk-25.0.2",
+      "default": true
+    }
+  ],
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "C:\\Users\\Public\\jdk\\25\\jdk-25.0.2",
+    "PATH": "C:\\Users\\Public\\jdk\\25\\jdk-25.0.2\\bin;${env:USERPROFILE}\\.maven\\maven-3.9.15\\bin;${env:PATH}"
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
+}

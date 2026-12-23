@@ -1,0 +1,1305 @@
+@import "tailwindcss";
+
+/* 1. Enable class-based dark and light variants for Tailwind CSS v4 */
+@variant dark (&:where(.dark, .dark *));
+@variant light (&:where(.light, .light *));
+
+@layer base {
+
+  /* Default Theme (Futuristic Brand Obsidian) */
+  :root {
+    --font-orbitron: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Official Brand Colors */
+    --brand-primary: #0147bf;
+    --brand-cyan: #02baff;
+    --brand-glow: rgba(2, 186, 255, 0.25);
+
+    /* Base Surfaces & Text: Dark Mode */
+    --bg-body: #05070e;
+    --bg-card: #090e1a;
+    --bg-header: rgba(5, 7, 14, 0.88);
+    --bg-modal: #0b1220;
+    --text-body: #f1f5f9;
+    --text-muted: #8493a8;
+
+    --border-color: #121c2e;
+    --border-subtle: rgba(2, 186, 255, 0.18);
+
+    --scrollbar-track: #05070e;
+    --scrollbar-thumb: #121c2e;
+    --scrollbar-thumb-hover: #02baff;
+
+    /* Glassmorphism: Futuristic Brand Obsidian */
+    --glass-bg: rgba(9, 14, 26, 0.72);
+    --glass-border: rgba(2, 186, 255, 0.15);
+    --glass-elevated-bg: rgba(11, 18, 32, 0.85);
+    --glass-elevated-border: rgba(2, 186, 255, 0.3);
+    --glass-shadow: 0 20px 30px -10px rgba(1, 71, 191, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    --subtle-border: rgba(2, 186, 255, 0.2);
+  }
+
+  /* Light Theme Variables (High Contrast Daylight) */
+  html.light,
+  body.light,
+  .light {
+    --bg-body: #f1f5f9;
+    /* slate-100 (darker background so white cards pop) */
+    --bg-card: #ffffff;
+    /* crisp pure white */
+    --bg-header: rgba(255, 255, 255, 0.96);
+    --bg-modal: #ffffff;
+    --text-body: #020617;
+    /* slate-950 (ultra sharp black contrast) */
+    --text-muted: #334155;
+    /* slate-700 */
+
+    --border-color: #cbd5e1;
+    /* slate-300 */
+    --border-subtle: #94a3b8;
+    /* slate-400 */
+
+    --scrollbar-track: #e2e8f0;
+    --scrollbar-thumb: #94a3b8;
+    --scrollbar-thumb-hover: #64748b;
+
+    /* Glassmorphism & Cards: Light Mode High Contrast */
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(148, 163, 184, 0.6);
+    --glass-elevated-bg: #ffffff;
+    --glass-elevated-border: rgba(100, 116, 139, 0.5);
+    --glass-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.06);
+    --subtle-border: rgba(148, 163, 184, 0.6);
+  }
+
+  /* Dark Theme Variables */
+  html.dark,
+  body.dark,
+  .dark {
+    --bg-body: #020617;
+    /* slate-950 */
+    --bg-card: #0f172a;
+    /* slate-900 */
+    --bg-header: rgba(2, 6, 23, 0.95);
+    --bg-modal: #0f172a;
+    --text-body: #f8fafc;
+    /* slate-50 */
+    --text-muted: #94a3b8;
+    /* slate-400 */
+
+    --border-color: #1e293b;
+    /* slate-800 */
+    --border-subtle: #334155;
+    /* slate-700 */
+
+    --scrollbar-track: #020617;
+    --scrollbar-thumb: #1e293b;
+    --scrollbar-thumb-hover: #334155;
+
+    /* Glassmorphism: Dark Mode */
+    --glass-bg: rgba(15, 23, 42, 0.75);
+    --glass-border: rgba(51, 65, 85, 0.4);
+    --glass-elevated-bg: rgba(15, 23, 42, 0.9);
+    --glass-elevated-border: rgba(71, 85, 105, 0.4);
+    --glass-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    --subtle-border: rgba(51, 65, 85, 0.5);
+  }
+
+  /* Cyber Theme Variables */
+  [data-theme="cyber"] {
+    --bg-body: #021a12;
+    --bg-card: #064e3b;
+    --bg-header: rgba(2, 26, 18, 0.95);
+    --bg-modal: #064e3b;
+    --text-body: #ecfdf5;
+    --text-muted: #6ee7b7;
+
+    --border-color: rgba(16, 185, 129, 0.3);
+    --border-subtle: rgba(52, 211, 153, 0.4);
+
+    --scrollbar-track: #021a12;
+    --scrollbar-thumb: #064e3b;
+    --scrollbar-thumb-hover: #047857;
+
+    --glass-bg: rgba(6, 78, 59, 0.45);
+    --glass-border: rgba(16, 185, 129, 0.35);
+    --glass-elevated-bg: rgba(6, 78, 59, 0.75);
+    --glass-elevated-border: rgba(52, 211, 153, 0.45);
+    --glass-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.25);
+    --subtle-border: rgba(16, 185, 129, 0.35);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Custom Dynamic Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Glassmorphism & Elevation Utilities (Now adapt automatically to any theme!) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-panel-elevated {
+  background: var(--glass-elevated-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-elevated-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.subtle-border {
+  border-color: var(--subtle-border);
+}
+
+/* =====================================================
+   SentinelX Standard Input — use .sx-input on every
+   input, select, textarea across the whole app.
+   ===================================================== */
+.sx-input {
+  width: 100%;
+  padding: 0.625rem 1rem;          /* py-2.5 px-4 */
+  border-radius: 0.75rem;          /* rounded-xl */
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-body);
+  font-size: 0.75rem;              /* text-xs */
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sx-input::placeholder {
+  color: var(--text-muted);
+}
+/* Ensure padding-left when an icon or currency prefix is on the left */
+.sx-input-with-icon,
+.sx-input.pl-8,
+.sx-input.pl-9,
+.sx-input.pl-10,
+.sx-input.pl-11,
+.sx-input.pl-12 {
+  padding-left: 2.75rem !important;
+}
+
+/* Ensure padding-right when an icon (like eye toggle) is on the right */
+.sx-input-with-icon-right,
+.sx-input.pr-8,
+.sx-input.pr-9,
+.sx-input.pr-10,
+.sx-input.pr-11,
+.sx-input.pr-12 {
+  padding-right: 2.75rem !important;
+}
+
+/* Automatically apply left padding when an icon or prefix is positioned absolutely on the left */
+.relative > svg.absolute[class*="left-"] ~ .sx-input,
+.relative > span.absolute[class*="left-"] ~ .sx-input {
+  padding-left: 2.75rem !important;
+}
+
+/* Automatically apply right padding when a toggle button or icon is positioned on the right */
+.relative > .sx-input:has(~ button.absolute[class*="right-"]),
+.relative > .sx-input:has(~ svg.absolute[class*="right-"]) {
+  padding-right: 2.75rem !important;
+}
+
+.police-reassign-button:disabled {
+  background-color: #334155 !important;
+  border: 1px solid #64748b !important;
+  color: #e2e8f0 !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+html.light .police-reassign-button:disabled,
+.light .police-reassign-button:disabled {
+  background-color: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+  color: #334155 !important;
+}
+
+.provision-user-backdrop {
+  backdrop-filter: blur(18px) saturate(0.85);
+  -webkit-backdrop-filter: blur(18px) saturate(0.85);
+}
+
+.provision-user-modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate;
+}
+
+html.light .provision-user-modal,
+.light .provision-user-modal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(248, 250, 252, 0.52)) !important;
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(26px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
+  border-color: rgba(148, 163, 184, 0.72) !important;
+  color: #0f172a !important;
+  box-shadow: 0 28px 70px -20px rgba(15, 23, 42, 0.35), 0 8px 24px rgba(148, 163, 184, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .provision-user-backdrop .provision-user-modal,
+body.light .provision-user-backdrop .provision-user-modal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(248, 250, 252, 0.52)) !important;
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(26px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.2) !important;
+}
+
+html.light .short-tabs,
+body.light .short-tabs,
+.light .short-tabs {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(241, 245, 249, 0.45)) !important;
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(148, 163, 184, 0.38) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.48) !important;
+  border-radius: 0.75rem !important;
+  padding: 0.35rem !important;
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .provision-user-modal .text-white,
+html.light .provision-user-modal .text-slate-100,
+html.light .provision-user-modal .text-slate-200,
+.light .provision-user-modal .text-white,
+.light .provision-user-modal .text-slate-100,
+.light .provision-user-modal .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light .provision-user-modal .border-slate-800,
+.light .provision-user-modal .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .provision-user-backdrop,
+.light .provision-user-backdrop {
+  background-color: rgba(15, 23, 42, 0.3) !important;
+}
+.sx-input::placeholder {
+  color: #475569; /* slate-600 */
+}
+.sx-input:focus {
+  border-color: #02baff;
+  box-shadow: 0 0 0 2px rgba(2, 186, 255, 0.18);
+}
+.sx-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* Futuristic Brand Utilities Inspired by Fixile AI Interface */
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px -3px rgba(2, 186, 255, 0.4);
+}
+
+.glow-blue {
+  box-shadow: 0 0 25px -4px rgba(1, 71, 191, 0.5);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(2, 186, 255, 0.6);
+}
+
+.border-brand-glow {
+  border-color: rgba(2, 186, 255, 0.25);
+  transition: all 0.2s ease;
+}
+
+.border-brand-glow:hover {
+  border-color: rgba(2, 186, 255, 0.6);
+  box-shadow: 0 0 18px -4px rgba(2, 186, 255, 0.35);
+}
+
+.cyber-card {
+  background: linear-gradient(135deg, rgba(9, 14, 26, 0.85) 0%, rgba(5, 8, 16, 0.95) 100%);
+  border: 1px solid rgba(2, 186, 255, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: #02baff;
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar {
+  animation: radar-sweep 4s linear infinite;
+}
+
+@keyframes hero-radar-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-radar-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-emblem-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.hero-radar-pulse {
+  animation: hero-radar-pulse 5s ease-in-out infinite;
+}
+
+.hero-radar-orbit {
+  animation: hero-radar-orbit 24s linear infinite;
+}
+
+.hero-emblem-float {
+  animation: hero-emblem-float 4.8s ease-in-out infinite;
+}
+
+@keyframes hero-radar-pulse-light {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.light .hero-radar-pulse,
+.light .hero-radar-pulse {
+  animation-name: hero-radar-pulse-light;
+  border-color: rgba(1, 71, 191, 0.5) !important;
+}
+
+html.light .hero-radar-orbit,
+.light .hero-radar-orbit {
+  border-color: rgba(1, 71, 191, 0.55) !important;
+}
+
+html.light .hero-radar-orbit > span,
+.light .hero-radar-orbit > span {
+  background-color: #0147bf !important;
+  box-shadow: 0 0 0 3px rgba(1, 71, 191, 0.12), 0 0 16px 4px rgba(1, 71, 191, 0.35) !important;
+}
+
+html.light .hero-radar-inner,
+.light .hero-radar-inner {
+  border-color: rgba(1, 71, 191, 0.32) !important;
+}
+
+html.light .hero-emblem-card,
+.light .hero-emblem-card {
+  background: linear-gradient(145deg, #ffffff 0%, #eaf4ff 100%) !important;
+  border-color: rgba(1, 71, 191, 0.48) !important;
+  box-shadow: 0 18px 40px rgba(1, 71, 191, 0.18), 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.light .hero-emblem-label,
+.light .hero-emblem-label {
+  color: #0147bf !important;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-radar-pulse,
+  .hero-radar-orbit,
+  .hero-emblem-float,
+  .animate-cyber-shimmer,
+  .animate-pulse-slow,
+  .animate-sonar {
+    animation: none !important;
+  }
+}
+
+/* Futuristic Cyber Animations for Landing Page */
+@keyframes cyber-shimmer {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  50%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes cyber-pulse-slow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.05); }
+}
+
+@keyframes sonar-wave {
+  0% { transform: scale(0.6); opacity: 0.85; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes cyber-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes cyber-float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(1200%); opacity: 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 15px rgba(2, 186, 255, 0.15); }
+  50% { box-shadow: 0 0 32px rgba(2, 186, 255, 0.4); }
+}
+
+.animate-cyber-shimmer {
+  animation: cyber-shimmer 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-pulse-slow {
+  animation: cyber-pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-sonar {
+  animation: sonar-wave 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-float {
+  animation: cyber-float 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: cyber-float-delayed 6s ease-in-out infinite 1s;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 5s ease infinite;
+}
+
+.animate-scan {
+  animation: scan-line 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-slow-reverse 26s linear infinite;
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 3.5s ease-in-out infinite;
+}
+
+.cyber-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(2, 186, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 186, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ==========================================================================
+   HIGH-CONTRAST LIGHT MODE OVERRIDES Across All Sub-sections & Components
+   ========================================================================== */
+html.light,
+body.light,
+.light {
+  color-scheme: light;
+}
+
+/* 1. Backgrounds & Containers in Light Mode */
+html.light .bg-slate-950,
+.light .bg-slate-950,
+html.light .bg-slate-900,
+.light .bg-slate-900,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-950\/95,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+.light .bg-slate-900\/90,
+.light .bg-slate-900\/80,
+.light .bg-slate-900\/60,
+.light .bg-slate-950\/80,
+.light .bg-slate-950\/60 {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/90,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/70,
+html.light .bg-slate-800\/60,
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/40,
+.light .bg-slate-800,
+.light .bg-slate-800\/80,
+.light .bg-slate-800\/60 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-700,
+html.light .bg-slate-700\/80,
+html.light .bg-slate-700\/60,
+html.light .bg-slate-700\/50,
+html.light .bg-white\/5,
+html.light .bg-white\/10,
+.light .bg-slate-700,
+.light .bg-slate-700\/80,
+.light .bg-slate-700\/60,
+.light .bg-white\/5,
+.light .bg-white\/10 {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-slate-950:hover,
+html.light .hover\:bg-slate-900:hover,
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-700:hover,
+.light .hover\:bg-slate-950:hover,
+.light .hover\:bg-slate-900:hover,
+.light .hover\:bg-slate-800:hover,
+.light .hover\:bg-slate-700:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:text-white:hover,
+html.light .hover\:text-slate-200:hover,
+html.light .hover\:text-slate-300:hover,
+.light .hover\:text-white:hover,
+.light .hover\:text-slate-200:hover,
+.light .hover\:text-slate-300:hover {
+  color: #0f172a !important;
+}
+
+html.light .consumer-intake-actions,
+.light .consumer-intake-actions {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light .consumer-intake-handover,
+.light .consumer-intake-handover {
+  background-color: #145dcc !important;
+  color: #ffffff !important;
+  border: 1px solid #062e6f !important;
+  box-shadow: 0 2px 0 #0b3f91, 0 4px 10px rgba(20, 93, 204, 0.24) !important;
+  text-shadow: none !important;
+}
+
+html.light .consumer-intake-handover:hover,
+.light .consumer-intake-handover:hover {
+  background-color: #0f4eae !important;
+}
+
+html.light .consumer-intake-reject,
+.light .consumer-intake-reject {
+  background-color: #fff1f2 !important;
+  border-color: #e11d48 !important;
+  color: #9f1239 !important;
+}
+
+html.light .consumer-intake-reject:hover,
+.light .consumer-intake-reject:hover {
+  background-color: #ffe4e6 !important;
+}
+
+html.light .bg-\[\#05070e\],
+html.light .bg-\[\#0d1525\],
+.light .bg-\[\#05070e\],
+.light .bg-\[\#0d1525\] {
+  background-color: #ffffff !important;
+}
+
+html.light [class*="bg-[#090e1a]"],
+html.light [class*="bg-[#05070e]"],
+html.light [class*="bg-[#070b14]"],
+html.light [class*="bg-[#060b16]"],
+html.light [class*="bg-[#091326]"],
+html.light [class*="bg-[#0b1b36]"],
+html.light [class*="bg-[#081224]"],
+html.light [class*="bg-[#0e172a]"],
+html.light [class*="bg-[#060a14]"],
+html.light [class*="bg-[#04060c]"],
+html.light [class*="bg-[#0d1527]"],
+html.light [class*="bg-[#03060f]"],
+.light [class*="bg-[#090e1a]"],
+.light [class*="bg-[#05070e]"],
+.light [class*="bg-[#070b14]"],
+.light [class*="bg-[#060b16]"],
+.light [class*="bg-[#091326]"],
+.light [class*="bg-[#0b1b36]"],
+.light [class*="bg-[#081224]"],
+.light [class*="bg-[#0e172a]"],
+.light [class*="bg-[#060a14]"],
+.light [class*="bg-[#04060c]"],
+.light [class*="bg-[#0d1527]"],
+.light [class*="bg-[#03060f]"] {
+  background-color: #ffffff !important;
+}
+
+html.light [class*="from-[#090e1a]"],
+html.light [class*="from-[#05070e]"],
+html.light [class*="from-[#091326]"],
+html.light [class*="from-[#0e172a]"],
+html.light [class*="from-[#0d1527]"],
+html.light [class*="from-[#060a14]"],
+.light [class*="from-[#090e1a]"],
+.light [class*="from-[#091326]"],
+.light [class*="from-[#0e172a]"],
+.light [class*="from-[#0d1527]"],
+.light [class*="from-[#060a14]"] {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+}
+
+.light [class*="from-[#05070e]"] {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light [class*="via-[#070b14]"],
+html.light [class*="via-[#080d1a]"],
+html.light [class*="via-[#0b1b36]"],
+.light [class*="via-[#070b14]"],
+.light [class*="via-[#0b1b36]"] {
+  --tw-gradient-via: #f8fafc var(--tw-gradient-via-position) !important;
+}
+
+.light [class*="via-[#080d1a]"] {
+  --tw-gradient-via: #f8fafc var(--tw-gradient-via-position) !important;
+}
+
+html.light [class*="to-[#05070e]"],
+html.light [class*="to-[#081224]"],
+html.light [class*="to-[#060a14]"],
+html.light [class*="to-[#04060c]"],
+.light [class*="to-[#05070e]"],
+.light [class*="to-[#081224]"],
+.light [class*="to-[#060a14]"],
+.light [class*="to-[#04060c]"] {
+  --tw-gradient-to: #f1f5f9 var(--tw-gradient-to-position) !important;
+}
+
+/* Gradients in Light Mode */
+html.light .from-slate-950,
+.light .from-slate-950,
+html.light .from-slate-900,
+.light .from-slate-900 {
+  --tw-gradient-from: #e2e8f0 !important;
+}
+
+html.light .via-slate-900,
+.light .via-slate-900,
+html.light .via-slate-950,
+.light .via-slate-950 {
+  --tw-gradient-via: #ffffff !important;
+}
+
+html.light .to-slate-950,
+.light .to-slate-950,
+html.light .to-slate-900,
+.light .to-slate-900 {
+  --tw-gradient-to: #f1f5f9 !important;
+}
+
+/* 2. Text Colors in Light Mode (Maximum Legibility & Sharp Contrast) */
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-slate-200,
+.light .text-white,
+.light .text-slate-100,
+.light .text-slate-200 {
+  color: #020617 !important;
+  /* Ultra-sharp black slate */
+}
+
+/* Keep white text crisp inside solid saturated colored buttons, badges, and gradients in Light Mode */
+html.light [class*="bg-blue-600"].text-white,
+html.light [class*="bg-blue-500"].text-white,
+html.light [class*="bg-emerald-600"].text-white,
+html.light [class*="bg-emerald-500"].text-white,
+html.light [class*="bg-red-600"].text-white,
+html.light [class*="bg-red-500"].text-white,
+html.light [class*="bg-rose-600"].text-white,
+html.light [class*="bg-rose-500"].text-white,
+html.light [class*="bg-purple-600"].text-white,
+html.light [class*="bg-indigo-600"].text-white,
+html.light [class*="bg-cyan-600"].text-white,
+html.light [class*="bg-amber-600"].text-white,
+html.light [class*="from-[#0147bf]"].text-white,
+html.light [class*="from-blue-600"].text-white,
+html.light [class*="from-emerald-600"].text-white,
+html.light [class*="from-red-600"].text-white,
+html.light [class*="from-rose-600"].text-white,
+html.light [class*="from-purple-600"].text-white,
+html.light [class*="bg-blue-600"] .text-white,
+html.light [class*="bg-emerald-600"] .text-white,
+html.light [class*="bg-red-600"] .text-white,
+html.light [class*="bg-rose-600"] .text-white,
+html.light [class*="bg-purple-600"] .text-white,
+html.light [class*="bg-indigo-600"] .text-white,
+html.light [class*="from-[#0147bf]"] .text-white,
+html.light [class*="from-red-600"] .text-white,
+html.light [class*="from-rose-600"] .text-white,
+html.light .sx-solid-btn,
+html.light .sx-solid-btn * {
+  color: #ffffff !important;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-400,
+.light .text-slate-300,
+.light .text-slate-400 {
+  color: #1e293b !important;
+  /* Dark slate-800 */
+}
+
+html.light .text-slate-500,
+.light .text-slate-500 {
+  color: #475569 !important;
+  /* Slate-600 */
+}
+
+html.light .text-slate-50,
+html.light .text-slate-600,
+html.light .text-slate-700,
+.light .text-slate-50,
+.light .text-slate-600,
+html.light .text-blue-200,
+.light .text-blue-200 {
+  color: #1d4ed8 !important;
+}
+
+.light .text-slate-700 {
+  color: #334155 !important;
+}
+
+/* Accent text colors adapted for high-contrast daylight rendering */
+html.light .text-emerald-200,
+.light .text-emerald-200,
+html.light .text-emerald-400,
+.light .text-emerald-400 {
+  color: #047857 !important;
+  /* Emerald-700 */
+}
+
+html.light .text-emerald-300,
+.light .text-emerald-300 {
+  color: #065f46 !important;
+  /* Emerald-800 */
+}
+
+html.light .text-amber-200,
+.light .text-amber-200,
+html.light .text-amber-400,
+.light .text-amber-400 {
+  color: #b45309 !important;
+  /* Amber-700 */
+}
+
+html.light .text-amber-300,
+.light .text-amber-300 {
+  color: #78350f !important;
+  /* Amber-900 */
+}
+
+html.light .text-blue-400,
+.light .text-blue-400 {
+  color: #1d4ed8 !important;
+  /* Blue-700 */
+}
+
+html.light .text-blue-300,
+.light .text-blue-300 {
+  color: #1e40af !important;
+  /* Blue-800 */
+}
+
+html.light .text-cyan-100,
+html.light .text-cyan-200,
+html.light .text-cyan-300,
+html.light .text-cyan-400,
+html.light [class*="text-cyan-300"],
+html.light [class*="text-cyan-200"],
+.light .text-cyan-100,
+.light .text-cyan-200,
+.light .text-cyan-300,
+.light .text-cyan-400 {
+  color: #0e7490 !important;
+  /* Cyan-700 for high daylight legibility */
+}
+
+html.light .text-sky-200,
+html.light .text-sky-300,
+html.light .text-sky-400,
+.light .text-sky-200,
+.light .text-sky-300,
+.light .text-sky-400 {
+  color: #0369a1 !important;
+  /* Sky-700 */
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400,
+.light .text-rose-200,
+.light .text-rose-300,
+.light .text-rose-400 {
+  color: #be123c !important;
+  /* Rose-700 */
+}
+
+html.light .text-indigo-200,
+html.light .text-indigo-300,
+html.light .text-indigo-400,
+.light .text-indigo-200,
+.light .text-indigo-300,
+.light .text-indigo-400 {
+  color: #4338ca !important;
+  /* Indigo-700 */
+}
+
+html.light .text-teal-200,
+html.light .text-teal-300,
+html.light .text-teal-400,
+.light .text-teal-200,
+.light .text-teal-300,
+.light .text-teal-400 {
+  color: #0f766e !important;
+  /* Teal-700 */
+}
+
+html.light .text-orange-200,
+html.light .text-orange-300,
+html.light .text-orange-400,
+.light .text-orange-200,
+.light .text-orange-300,
+.light .text-orange-400 {
+  color: #c2410c !important;
+  /* Orange-700 */
+}
+
+html.light .text-yellow-200,
+html.light .text-yellow-300,
+html.light .text-yellow-400,
+.light .text-yellow-200,
+.light .text-yellow-300,
+.light .text-yellow-400 {
+  color: #a16207 !important;
+  /* Yellow-700 */
+}
+
+html.light .text-purple-400,
+.light .text-purple-400 {
+  color: #6b21a8 !important;
+  /* Purple-800 */
+}
+
+html.light .text-purple-300,
+.light .text-purple-300 {
+  color: #581c87 !important;
+  /* Purple-900 */
+}
+
+html.light .text-red-400,
+.light .text-red-400 {
+  color: #b91c1c !important;
+  /* Red-700 */
+}
+
+html.light .text-red-300,
+.light .text-red-300 {
+  color: #991b1b !important;
+  /* Red-800 */
+}
+
+/* 3. High-Contrast Sharp Borders in Light Mode */
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/50,
+html.light .border-slate-800\/40,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/60,
+html.light .border-slate-700\/50,
+html.light .border-slate-900,
+.light .border-slate-800,
+.light .border-slate-700 {
+  border-color: #cbd5e1 !important;
+  /* Sharp Slate-300 border */
+}
+
+html.light .border-slate-600,
+.light .border-slate-600 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .cyber-card,
+.light .cyber-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.25) !important;
+}
+
+html.light .sx-input,
+.light .sx-input {
+  background: #ffffff !important;
+  border-color: #94a3b8 !important;
+  color: #020617 !important;
+}
+
+html.light .dismiss-grievance-button,
+.light .dismiss-grievance-button {
+  background-color: #fff1f2 !important;
+  border-color: #fda4af !important;
+  color: #9f1239 !important;
+}
+
+html.light .dismiss-grievance-button:hover,
+.light .dismiss-grievance-button:hover {
+  background-color: #ffe4e6 !important;
+  border-color: #fb7185 !important;
+  color: #881337 !important;
+}
+
+html.light .provision-account-button,
+.light .provision-account-button {
+  background-color: #4c1d95 !important;
+  border: 1px solid #3b0764 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px -10px rgba(76, 29, 149, 0.65) !important;
+}
+
+html.light .provision-account-button:hover,
+.light .provision-account-button:hover {
+  background-color: #3b0764 !important;
+  border-color: #2e1065 !important;
+}
+
+html.light .provision-account-button:disabled,
+.light .provision-account-button:disabled {
+  background-color: #4c1d95 !important;
+  border-color: #3b0764 !important;
+  color: #ffffff !important;
+  opacity: 0.65 !important;
+  box-shadow: none !important;
+}
+
+/* 4. High-Contrast Container Badges */
+html.light .bg-red-950\/40,
+html.light .bg-red-950\/60,
+html.light .bg-red-950\/30,
+html.light .bg-rose-950\/30,
+html.light .bg-rose-950\/40,
+html.light .bg-rose-950\/50,
+html.light .bg-rose-950\/60,
+html.light .bg-rose-950\/70,
+html.light .bg-rose-950\/80,
+.light .bg-red-950\/40,
+.light .bg-rose-950\/40,
+.light .bg-rose-950\/60,
+.light .bg-rose-950\/80 {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+html.light .bg-amber-950\/40,
+html.light .bg-amber-950\/50,
+html.light .bg-amber-950\/60,
+html.light .bg-amber-950\/30,
+.light .bg-amber-950\/40,
+.light .bg-amber-950\/50 {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #92400e !important;
+}
+
+html.light .bg-emerald-950\/40,
+html.light .bg-emerald-950\/50,
+html.light .bg-emerald-950\/60,
+html.light .bg-emerald-950\/30,
+.light .bg-emerald-950\/40,
+.light .bg-emerald-950\/50 {
+  background-color: #d1fae5 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+
+html.light .bg-blue-950\/40,
+html.light .bg-blue-950\/60,
+html.light .bg-blue-950\/30,
+html.light .bg-cyan-950\/30,
+html.light .bg-cyan-950\/40,
+html.light .bg-cyan-950\/50,
+html.light .bg-indigo-950\/40,
+.light .bg-blue-950\/40,
+.light .bg-cyan-950\/40,
+.light .bg-indigo-950\/40 {
+  background-color: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #1e40af !important;
+}
+
+html.light .bg-purple-950\/40,
+html.light .bg-purple-950\/60,
+html.light .bg-purple-950\/30,
+.light .bg-purple-950\/40 {
+  background-color: #f3e8ff !important;
+  border-color: #d8b4fe !important;
+  color: #6b21a8 !important;
+}
+
+/* Sentinel Prime 3D Glowing Orb & Pill — High Contrast in Both Dark & Light Themes */
+.sx-prime-orb,
+.sx-prime-pill {
+  background: linear-gradient(135deg, #0147bf 0%, #0284c7 55%, #02baff 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(103, 232, 249, 0.55) !important;
+  box-shadow: 0 14px 30px -6px rgba(1, 71, 191, 0.55), 0 0 20px -2px rgba(2, 186, 255, 0.4) !important;
+}
+
+.sx-prime-orb .sx-prime-title,
+.sx-prime-pill .sx-prime-title {
+  color: #ffffff !important;
+}
+
+html.light .sx-prime-orb,
+.light .sx-prime-orb,
+html.light .sx-prime-pill,
+.light .sx-prime-pill {
+  background: linear-gradient(135deg, #0147bf 0%, #0284c7 60%, #02baff 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #0284c7 !important;
+  box-shadow: 0 14px 28px -6px rgba(1, 71, 191, 0.42), 0 4px 12px -2px rgba(2, 132, 199, 0.28) !important;
+}
+
+html.light .sx-prime-orb .sx-prime-title,
+.light .sx-prime-orb .sx-prime-title,
+html.light .sx-prime-pill .sx-prime-title,
+.light .sx-prime-pill .sx-prime-title {
+  color: #ffffff !important;
+}
+
+/* 5. Inputs, Textareas, Selects & Tables */
+html.light input,
+html.light textarea,
+html.light select,
+.light input,
+.light textarea,
+.light select {
+  background-color: #ffffff !important;
+  color: #020617 !important;
+  border-color: #94a3b8 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder,
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.light th,
+html.light thead,
+.light thead {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+html.light td,
+.light td {
+  border-color: #cbd5e1 !important;
+}
+
+/* 6. High-Fidelity Printable Dockets & Slips */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #020617 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide background elements, navigation, and interactive buttons when printing */
+  header,
+  nav,
+  aside,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset modal positioning and backdrop for clean paper rendering */
+  [role="dialog"] {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  [role="dialog"] > div {
+    border: 2px solid #0f172a !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  /* Avoid unwanted page splits inside docket sections */
+  .grid,
+  .border-b,
+  .rounded-xl {
+    break-inside: avoid;
+  }
+}
+
