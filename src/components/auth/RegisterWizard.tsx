@@ -250,9 +250,13 @@ export const RegisterWizard: React.FC<RegisterWizardProps> = ({
       if (res.success) {
         setIsEmailOtpSent(true);
         setOtpCooldown(60);
-        setEmailSuccessMessage(`6-digit verification code sent to ${email}`);
+        setEmailSuccessMessage(res.emailMode === 'dev_simulated'
+          ? 'Email is not sent in local development; use the code shown below.'
+          : `6-digit verification code sent to ${email}`);
         if (res.devOtp) {
           setDevOtpNotice(`Instant Verification Code: ${res.devOtp}`);
+        } else {
+          setDevOtpNotice(null);
         }
       }
     } catch (err: any) {

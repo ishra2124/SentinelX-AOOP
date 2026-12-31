@@ -98,14 +98,12 @@ public class AuthService {
         }
 
         String otp = newOtp();
-        pendingEmailOtps.put(normalized, new PendingOtp(otp, Instant.now().plusSeconds(OTP_TTL_SECONDS), null));
         Map<String, Object> emailResult = emailService.sendVerificationOtp(
                 normalized, otp, fullName == null ? "Citizen" : fullName);
-        return Map.of(
-                "success", true,
-                "message", "Verification code sent to " + normalized + ".",
-                "expiresInSeconds", OTP_TTL_SECONDS,
-                "emailMode", emailResult.getOrDefault("mode", ""));
+        Map<String, Object> response = otpDispatchResponse(
+                "Verification code sent to " + normalized + ".", otp, emailResult);
+        pendingEmailOtps.put(normalized, new PendingOtp(otp, Instant.now().plusSeconds(OTP_TTL_SECONDS), null));
+        return response;
     }
 
     public synchronized Map<String, Object> verifyEmailOtp(Map<String, Object> data) {
@@ -322,14 +320,35 @@ public class AuthService {
 
         String email = user.getEmail().trim().toLowerCase();
         String otp = newOtp();
+        Map<String, Object> emailResult = emailService.sendPasswordResetOtp(email, otp, user.getFullName());
+        Map<String, Object> response = otpDispatchResponse(
+                "6-digit password reset code sent to " + email + ".", otp, emailResult);
+        response.put("email", email);
         pendingPasswordResetOtps.put(email, new PendingOtp(
                 otp, Instant.now().plusSeconds(OTP_TTL_SECONDS), user.getId()));
-        Map<String, Object> emailResult = emailService.sendPasswordResetOtp(email, otp, user.getFullName());
-        return Map.of("success", true,
-                "message", "6-digit password reset code sent to " + email + ".",
-                "email", email,
-                "expiresInSeconds", OTP_TTL_SECONDS,
-                "emailMode", emailResult.getOrDefault("mode", ""));
+        return response;
+    }
+
+    private Map<String, Object> otpDispatchResponse(
+            String message, String otp, Map<String, Object> emailResult) {
+        if (!Boolean.TRUE.equals(emailResult.get("success"))) {
+            String failureMessage = text(emailResult.get("message"));
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                    failureMessage == null ? "Email delivery is unavailable." : failureMessage);
+        }
+
+        String mode = String.valueOf(emailResult.getOrDefault("mode", ""));
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("success", true);
+        response.put("message", "dev_simulated".equals(mode)
+                ? "Email is simulated in local development; use the code shown in the app."
+                : message);
+        response.put("expiresInSeconds", OTP_TTL_SECONDS);
+        response.put("emailMode", mode);
+        if ("dev_simulated".equals(mode)) {
+            response.put("devOtp", otp);
+        }
+        return response;
     }
 
     @Transactional
