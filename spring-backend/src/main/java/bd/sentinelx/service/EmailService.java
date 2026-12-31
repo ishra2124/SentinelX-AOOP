@@ -21,6 +21,7 @@ public class EmailService {
     private final String smtpHost;
     private final String smtpUser;
     private final String smtpPassword;
+    private final boolean devMode;
     private final String fromEmail;
     private final String fromName;
     private final String frontendUrl;
@@ -30,6 +31,7 @@ public class EmailService {
             @Value("${spring.mail.host:smtp.gmail.com}") String smtpHost,
             @Value("${spring.mail.username:}") String smtpUser,
             @Value("${spring.mail.password:}") String smtpPassword,
+            @Value("${app.mail.dev-mode:false}") boolean devMode,
             @Value("${app.mail.from:no-reply@sentinelx.gov.bd}") String fromEmail,
             @Value("${app.mail.from-name:SentinelX National Command}") String fromName,
             @Value("${FRONTEND_URL:http://localhost:3000}") String frontendUrl) {
@@ -37,6 +39,7 @@ public class EmailService {
         this.smtpHost = smtpHost;
         this.smtpUser = smtpUser;
         this.smtpPassword = smtpPassword;
+        this.devMode = devMode;
         this.fromEmail = fromEmail;
         this.fromName = fromName;
         this.frontendUrl = frontendUrl;
@@ -104,13 +107,22 @@ public class EmailService {
                 sender.send(message);
                 return result(true, "smtp", recipient, "Email successfully sent to " + recipient + ".");
             } catch (MailException | jakarta.mail.MessagingException | java.io.UnsupportedEncodingException exception) {
-                LOGGER.error("SMTP dispatch failed; using development email simulator.", exception);
+                LOGGER.error("SMTP dispatch failed.", exception);
+                if (!devMode) {
+                    return result(false, "smtp_failed", recipient, "Email delivery failed. Check the SMTP settings.");
+                }
             }
         }
 
-        LOGGER.info("SentinelX development email simulator: to={}, subject={}, body={}", recipient, subject, text);
+        if (!devMode) {
+            LOGGER.warn("SMTP is not configured; email was not sent.");
+            return result(false, "smtp_not_configured", recipient,
+                    "Email delivery is not configured. Set the SMTP settings and try again.");
+        }
+
+        LOGGER.info("SentinelX development email simulator: to={}, subject={}", recipient, subject);
         return result(true, "dev_simulated", recipient,
-                "[Dev Mode] Email simulated for " + recipient + ". Check terminal output for credentials/OTP.");
+                "[Dev Mode] Email simulated for " + recipient + ". Use the development code shown in the app.");
     }
 
     private static Map<String, Object> result(boolean success, String mode, String recipient, String message) {

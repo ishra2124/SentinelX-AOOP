@@ -147,7 +147,7 @@ export class ApiClient {
     success: boolean;
     message: string;
     expiresInSeconds: number;
-    emailMode: string;
+    emailMode: 'smtp' | 'dev_simulated';
     devOtp?: string;
   }> {
     return this.request('/auth/send-email-otp', {
@@ -186,7 +186,7 @@ export class ApiClient {
     message: string;
     email: string;
     expiresInSeconds: number;
-    emailMode: string;
+    emailMode: 'smtp' | 'dev_simulated';
     devOtp?: string;
   }> {
     return this.request('/auth/forgot-password/request-otp', {

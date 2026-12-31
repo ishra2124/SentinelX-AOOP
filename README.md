@@ -65,6 +65,8 @@ FRONTEND_URL=http://localhost:3000
 
 By default, Spring Boot uses an embedded H2 database at `spring-backend/sentinelx.mv.db` and seeds demonstration data. No database server is required.
 
+The local profile simulates email delivery when SMTP credentials are not configured and displays the OTP in the app. No email is actually sent in this mode. To send real verification and password-reset emails, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASSWORD` in `.env`.
+
 For PostgreSQL, set both values in `.env`:
 
 ```env

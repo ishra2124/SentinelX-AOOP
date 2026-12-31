@@ -42,9 +42,9 @@ class AuthServiceTest {
         porichoyNidService = mock(PorichoyNidVerificationService.class);
         when(jwtService.createToken(any(User.class))).thenReturn("signed-token");
         when(emailService.sendVerificationOtp(anyString(), anyString(), anyString()))
-                .thenReturn(Map.of("mode", "dev_simulated"));
+                .thenReturn(Map.of("success", true, "mode", "dev_simulated"));
         when(emailService.sendPasswordResetOtp(anyString(), anyString(), anyString()))
-                .thenReturn(Map.of("mode", "dev_simulated"));
+                .thenReturn(Map.of("success", true, "mode", "dev_simulated"));
         authService = new AuthService(userRepository, jwtService, auditService, emailService,
                 mockNidService, porichoyNidService, "test-clearance-key");
     }
@@ -71,11 +71,42 @@ class AuthServiceTest {
 
         User user = (User) registered.get("user");
         assertEquals(true, sent.get("success"));
+        assertEquals("dev_simulated", sent.get("emailMode"));
+        assertTrue(((String) sent.get("devOtp")).matches("\\d{6}"));
         assertEquals(true, verified.get("success"));
         assertTrue(user.isEmailVerified());
         assertTrue(new BCryptPasswordEncoder(12).matches("passphrase", user.getPasswordHash()));
         assertFalse("passphrase".equals(user.getPasswordHash()));
         assertEquals("signed-token", registered.get("token"));
+    }
+
+    @Test
+    void emailVerificationOtpIsNotReturnedWhenSmtpDeliverySucceeds() {
+        when(emailService.sendVerificationOtp(anyString(), anyString(), anyString()))
+                .thenReturn(Map.of("success", true, "mode", "smtp"));
+
+        Map<String, Object> sent = authService.sendEmailOtp(Map.of("email", "citizen@example.com"));
+
+        assertEquals("smtp", sent.get("emailMode"));
+        assertFalse(sent.containsKey("devOtp"));
+    }
+
+    @Test
+    void emailVerificationOtpIsNotSavedWhenEmailDeliveryFails() {
+        when(emailService.sendVerificationOtp(anyString(), anyString(), anyString()))
+                .thenReturn(Map.of(
+                        "success", false,
+                        "mode", "smtp_not_configured",
+                        "message", "SMTP settings are missing."));
+
+        ApiException failure = assertThrows(ApiException.class,
+                () -> authService.sendEmailOtp(Map.of("email", "citizen@example.com")));
+
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, failure.getStatus());
+        assertTrue(failure.getMessage().contains("SMTP settings are missing"));
+        ApiException verifyFailure = assertThrows(ApiException.class,
+                () -> authService.verifyEmailOtp(Map.of("email", "citizen@example.com", "otp", "000000")));
+        assertTrue(verifyFailure.getMessage().contains("No pending verification code"));
     }
 
     @Test

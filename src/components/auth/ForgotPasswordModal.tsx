@@ -63,9 +63,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         setTargetEmail(res.email);
         setStep(2);
         setCooldown(60);
-        if (res.devOtp) {
-          setDevOtpPreview(res.devOtp);
-        }
+        setDevOtpPreview(res.devOtp ?? null);
       }
     } catch (err: any) {
       setError(err.message || 'Failed to send password reset code. Please check the email address.');
@@ -83,9 +81,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
       const res = await ApiClient.requestPasswordResetOtp(identifier);
       if (res.success) {
         setCooldown(60);
-        if (res.devOtp) {
-          setDevOtpPreview(res.devOtp);
-        }
+        setDevOtpPreview(res.devOtp ?? null);
       }
     } catch (err: any) {
       setError(err.message || 'Failed to resend code.');
@@ -226,7 +222,9 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {step === 2 && (
           <form onSubmit={handleResetPassword} className="space-y-4">
             <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs">
-              <span className="text-slate-400 block">Verification code dispatched to:</span>
+              <span className="text-slate-400 block">
+                {devOtpPreview ? 'Local development code (email not sent):' : 'Verification code sent to:'}
+              </span>
               <strong className="text-amber-400 font-mono text-xs">{targetEmail}</strong>
             </div>
 
